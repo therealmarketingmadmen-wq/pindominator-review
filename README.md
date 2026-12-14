@@ -24,7 +24,7 @@ The site stores no personal data. Systeme.io collects the email and consent on i
 ## Layout
 - `content/facts.ts`: all copy and facts. Vendor claims are attributed ("the vendor says").
 - `components/`: page sections, the affiliate button and the checklist opt-in button.
-- `public/images/`: the vendor's promo graphics used in the hero and the "What PinDominator looks like" section. Where each one came from is in `public/images/SOURCES.md`. Captions and alt text live in `content/facts.ts`.
+- `public/images/`: the vendor's promo graphics used in the hero and the "What PinDominator looks like" section. Where each one came from is in `docs/image-sources.md` (kept out of `public/` so it isn't served). Captions and alt text live in `content/facts.ts`.
 - `app/privacy/page.tsx`: privacy notice template with `[FILL IN]` placeholders.
 
 ## Compliance (UK)

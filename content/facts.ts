@@ -127,7 +127,7 @@ export const faqs = [
   },
 ];
 
-// Product images are the vendor's own promo assets (see public/images/SOURCES.md). Captions say what each screen shows;
+// Product images are the vendor's own promo assets (see docs/image-sources.md). Captions say what each screen shows;
 // they are promotional graphics, not our screenshots. No earnings claims.
 export const IMAGE_CREDIT = "Images: PinDominator vendor promo assets";
 
