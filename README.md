@@ -24,6 +24,7 @@ The site stores no personal data. Systeme.io collects the email and consent on i
 ## Layout
 - `content/facts.ts`: all copy and facts. Vendor claims are attributed ("the vendor says").
 - `components/`: page sections, the affiliate button and the checklist opt-in button.
+- `public/images/`: the vendor's promo graphics used in the hero and the "What PinDominator looks like" section. Where each one came from is in `public/images/SOURCES.md`. Captions and alt text live in `content/facts.ts`.
 - `app/privacy/page.tsx`: privacy notice template with `[FILL IN]` placeholders.
 
 ## Compliance (UK)
@@ -31,7 +32,8 @@ The site stores no personal data. Systeme.io collects the email and consent on i
   - an "Ad" label sits above everything and next to every affiliate button;
   - no income or traffic promises;
   - prices are shown with "check the live checkout";
-  - no testimonials, countdown timers or Pinterest branding.
+  - no testimonials or countdown timers, and no Pinterest branding in the site's own design (some vendor promo images show Pinterest logos);
+  - product images are labelled as the vendor's promo graphics and credited.
 - **UK GDPR/PECR:**
   - sign-ups happen on the Systeme.io opt-in page, which records consent;
   - make sure that page uses an unticked consent box and links to your privacy notice;

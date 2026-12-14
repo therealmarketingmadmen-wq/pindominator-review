@@ -1,7 +1,14 @@
+import Image from "next/image";
 import Link from "next/link";
+import heroImage from "@/public/images/pindominator-hero-mockup.jpg";
+import dashboardImage from "@/public/images/pindominator-dashboard.webp";
+import generateImage from "@/public/images/pindominator-laptop-generate-pins.webp";
+import batchImage from "@/public/images/pindominator-pin-batch-ui.webp";
 import { AffiliateButton } from "./AffiliateButton";
 import {
   DISCLOSURE,
+  HERO_IMAGE_ALT,
+  IMAGE_CREDIT,
   PRICE_CAVEAT,
   RESEARCH_DATE,
   benefits,
@@ -9,8 +16,11 @@ import {
   faqs,
   priceRows,
   pros,
+  screens,
   steps,
 } from "@/content/facts";
+
+const screenImages = { dashboard: dashboardImage, generate: generateImage, batch: batchImage };
 
 function SectionHeading({ id, eyebrow, children }: { id: string; eyebrow?: string; children: React.ReactNode }) {
   return (
@@ -38,21 +48,35 @@ export function DisclosureBar() {
 export function Hero() {
   return (
     <header className="bg-gradient-to-b from-teal-50 to-white">
-      <div className="mx-auto max-w-5xl px-4 pb-14 pt-10 sm:pt-16">
-        <p className="mb-4 text-sm font-semibold text-teal-800">Pin Check · an honest look at PinDominator</p>
-        <h1 className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
-          Can one keyword really become a batch of Pinterest pins?
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg text-slate-700">
-          An independent look, not the vendor&apos;s page. The vendor says PinDominator turns one keyword into image and video pins
-          with SEO-written titles, ready to bulk-upload. Here is what that means, what it costs, and what it won&apos;t do.
-        </p>
-        <p className="mt-3 max-w-2xl text-sm text-slate-600">
-          We have not bought or tested PinDominator. Facts researched {RESEARCH_DATE}; prices can change.
-        </p>
-        <div className="mt-8">
-          <AffiliateButton />
+      <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 pb-14 pt-10 sm:pt-16 lg:grid-cols-2">
+        <div>
+          <p className="mb-4 text-sm font-semibold text-teal-800">Pin Check · an honest look at PinDominator</p>
+          <h1 className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-4xl xl:text-5xl">
+            Can one keyword really become a batch of Pinterest pins?
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg text-slate-700">
+            An independent look, not the vendor&apos;s page. The vendor says PinDominator turns one keyword into image and video pins
+            with SEO-written titles, ready to bulk-upload. Here is what that means, what it costs, and what it won&apos;t do.
+          </p>
+          <p className="mt-3 max-w-2xl text-sm text-slate-600">
+            We have not bought or tested PinDominator. Facts researched {RESEARCH_DATE}; prices can change.
+          </p>
+          <div className="mt-8">
+            <AffiliateButton />
+          </div>
         </div>
+        <figure>
+          <Image
+            src={heroImage}
+            alt={HERO_IMAGE_ALT}
+            sizes="(min-width: 1024px) 480px, (min-width: 640px) 608px, 100vw"
+            preload
+            fetchPriority="high"
+            placeholder="blur"
+            className="h-auto w-full rounded-xl shadow-md ring-1 ring-slate-200"
+          />
+          <figcaption className="mt-2 text-sm text-slate-600">The vendor&apos;s own promo graphic.</figcaption>
+        </figure>
       </div>
     </header>
   );
@@ -98,6 +122,37 @@ export function HowItWorks() {
           ))}
         </ol>
       </div>
+    </section>
+  );
+}
+
+export function Screens() {
+  return (
+    <section aria-labelledby="screens" className="mx-auto max-w-5xl px-4 py-14">
+      <SectionHeading id="screens" eyebrow="Vendor images">
+        What PinDominator looks like
+      </SectionHeading>
+      <p className="-mt-4 mb-8 max-w-3xl text-slate-700">
+        These are the vendor&apos;s own promotional graphics, not our screenshots. We haven&apos;t tested PinDominator, so treat them
+        as the vendor&apos;s picture of the app.
+      </p>
+      <ul className="mx-auto grid max-w-sm gap-8 md:max-w-none md:grid-cols-3 md:gap-6">
+        {screens.map((s) => (
+          <li key={s.key}>
+            <figure>
+              <Image
+                src={screenImages[s.key]}
+                alt={s.alt}
+                sizes="(min-width: 1024px) 315px, (min-width: 768px) 31vw, 384px"
+                placeholder="blur"
+                className="h-auto w-full rounded-xl shadow-sm ring-1 ring-slate-200"
+              />
+              <figcaption className="mt-3 text-slate-700">{s.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-8 text-sm text-slate-600">{IMAGE_CREDIT}</p>
     </section>
   );
 }

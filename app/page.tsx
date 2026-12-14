@@ -9,6 +9,7 @@ import {
   HowItWorks,
   PriceNotes,
   ProsCons,
+  Screens,
 } from "@/components/Sections";
 
 // Section order follows section 8 of the private research brief.
@@ -26,6 +27,7 @@ export default function Home() {
       <main id="main">
         <Benefits />
         <HowItWorks />
+        <Screens />
         <ProsCons />
         <PriceNotes />
         <Faq />

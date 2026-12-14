@@ -126,3 +126,28 @@ export const faqs = [
     a: "No. We have not bought or tested the software. This page sums up the vendor's sales page and public offer data, with vendor claims labelled as such.",
   },
 ];
+
+// Product images are the vendor's own promo assets (see public/images/SOURCES.md). Captions say what each screen shows;
+// they are promotional graphics, not our screenshots. No earnings claims.
+export const IMAGE_CREDIT = "Images: PinDominator vendor promo assets";
+
+export const HERO_IMAGE_ALT =
+  "PinDominator promo graphic reading “One Keyword In. Dozens Of Pins Out.”, with two example pins: a “Launch Jacking for Beginners” infographic and a fitness pin, “Stronger. Leaner. More Confident. After 50”.";
+
+export const screens = [
+  {
+    key: "dashboard",
+    alt: "Vendor promo graphic of the PinDominator dashboard on a laptop, showing a side menu, counts of pins and videos generated, a row of recent pins and an example SEO title and description, above the steps add keyword, generate pins, export batch.",
+    caption: "The dashboard: a menu, counts of pins and videos made, and your recent pins, with the vendor's three steps underneath.",
+  },
+  {
+    key: "generate",
+    alt: "Vendor promo graphic of PinDominator's Generate Pins screen on a laptop. The keyword “minimalist home office ideas” has produced a grid of home-office image pins and video pins, with an example SEO title and SEO description beside it.",
+    caption: "The Generate Pins screen: type one keyword and it fills a grid of image and video pins, plus an SEO title and description.",
+  },
+  {
+    key: "batch",
+    alt: "Vendor promo graphic of PinDominator's finished pin batch for the keyword “minimalist home office ideas”: 12 image pins, 6 video pins and 12 SEO copies, with a Download All button.",
+    caption: "A finished pin batch: image pins, video pins and SEO copy for one keyword, ready to download together.",
+  },
+] as const;
