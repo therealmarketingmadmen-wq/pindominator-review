@@ -11,9 +11,6 @@ export const SITE = {
 export const DISCLOSURE =
   "This page contains affiliate links. If you buy through them I may earn a commission at no extra cost to you.";
 
-export const CONSENT_TEXT =
-  "Email me the free Pinterest pin checklist. I can unsubscribe any time.";
-
 export const PRICE_CAVEAT =
   "From $37 a year after a $1 trial, per the vendor. Prices differ between sources, so check the live checkout before you pay.";
 

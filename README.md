@@ -2,7 +2,7 @@
 
 A one-page UK affiliate review site for PinDominator, an AI Pinterest pin tool. The page is independent and the product has **not** been tested. It includes affiliate links, clearly labelled as ads, and an email sign-up for a free checklist.
 
-**Stack:** Next.js (App Router), TypeScript, Tailwind CSS, Supabase.
+**Stack:** Next.js (App Router), TypeScript, Tailwind CSS. Email sign-ups are handled by a free Systeme.io opt-in page.
 
 ## Setup
 
@@ -15,14 +15,15 @@ npm run dev                         # http://localhost:3000
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_AFFILIATE_URL` | Affiliate link (read only in `components/AffiliateButton.tsx`). If it's empty, the buttons show "Link coming soon". |
-| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase project for sign-ups. Never use a service-role key here. |
+| `NEXT_PUBLIC_OPTIN_URL` | Systeme.io opt-in page for the free checklist (read only in `components/EmailCapture.tsx`). The button opens it in a new tab. If it's empty, the button shows "Checklist sign-up coming soon". |
 
-To set up the database, run `supabase/migrations/001_leads.sql` in the Supabase SQL editor. It creates a `leads` table where anonymous visitors can add rows but not read them (Row Level Security). Each sign-up is saved with its consent wording and a timestamp. The site only stores sign-ups; you send the checklist from your email tool, with an unsubscribe link in every email.
+`NEXT_PUBLIC_*` values are built into the page, so redeploy after changing them on Vercel.
+
+The site stores no personal data. Systeme.io collects the email and consent on its opt-in page, stores the sign-ups and sends the checklist, with an unsubscribe link in every email. Set up the consent wording, double opt-in and checklist delivery in Systeme.io.
 
 ## Layout
 - `content/facts.ts`: all copy and facts. Vendor claims are attributed ("the vendor says").
-- `components/`: page sections, the affiliate button and the email form.
-- `app/actions/subscribe.ts`: the server action that saves sign-ups.
+- `components/`: page sections, the affiliate button and the checklist opt-in button.
 - `app/privacy/page.tsx`: privacy notice template with `[FILL IN]` placeholders.
 
 ## Compliance (UK)
@@ -32,9 +33,9 @@ To set up the database, run `supabase/migrations/001_leads.sql` in the Supabase 
   - prices are shown with "check the live checkout";
   - no testimonials, countdown timers or Pinterest branding.
 - **UK GDPR/PECR:**
-  - the consent box starts unticked;
-  - consent wording and a timestamp are stored with each sign-up;
-  - the privacy notice is linked next to the form.
+  - sign-ups happen on the Systeme.io opt-in page, which records consent;
+  - make sure that page uses an unticked consent box and links to your privacy notice;
+  - the privacy notice is linked next to the opt-in button and names Systeme.io.
 
 This isn't legal advice.
 

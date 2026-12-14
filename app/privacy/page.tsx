@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONSENT_TEXT } from "@/content/facts";
 
 export const metadata: Metadata = {
   title: "Privacy notice · Pin Check",
@@ -34,11 +33,13 @@ export default function PrivacyPage() {
 
         <section>
           <h2>What we collect</h2>
-          <p className="mt-2">If you sign up for the free checklist, we collect:</p>
+          <p className="mt-2">
+            This site does not collect your email address itself. Sign-ups for the free checklist are handled by Systeme.io on a separate
+            sign-up page. If you sign up there, Systeme.io collects for us:
+          </p>
           <ul>
             <li>your email address;</li>
-            <li>the fact that you ticked the consent box, and the exact wording you agreed to: &ldquo;{CONSENT_TEXT}&rdquo;;</li>
-            <li>the date and time you signed up, and which page you signed up on.</li>
+            <li>a record that you agreed to receive the checklist by email, and when you signed up.</li>
           </ul>
           <p className="mt-2">This site does not use analytics or advertising cookies.</p>
         </section>
@@ -47,17 +48,17 @@ export default function PrivacyPage() {
           <h2>Why we use it, and our legal basis</h2>
           <p className="mt-2">
             We use your email address only to send you the free Pinterest pin checklist, which is what you agreed to. If we ever
-            want to send you anything else, we will ask for your consent separately first. Our legal basis is your consent (UK GDPR Article 6(1)(a)), and we only email people who ticked the
-            consent box (PECR). We keep the consent record to show that you agreed.
+            want to send you anything else, we will ask for your consent separately first. Our legal basis is your consent (UK GDPR Article 6(1)(a)), and we only email people who
+            agreed on the sign-up page (PECR). We keep the consent record to show that you agreed.
           </p>
         </section>
 
         <section>
           <h2>Who we share it with</h2>
           <p className="mt-2">
-            Sign-ups are stored with Supabase, our database provider, which processes data on our behalf.{" "}
-            <Fill>name your email-sending provider</Fill> sends our emails. <Fill>state where data is stored and any international transfer
-            safeguards</Fill>. We do not sell your data. The affiliate links on this site go to the vendor&apos;s site, which has its own
+            Email sign-ups are handled by Systeme.io, which collects and stores sign-ups and sends our emails on our behalf as our
+            data processor. Systeme.io has its own privacy policy. <Fill>state where Systeme.io stores data and any international
+            transfer safeguards</Fill>. We do not sell your data. The affiliate links on this site go to the vendor&apos;s site, which has its own
             privacy policy.
           </p>
         </section>
